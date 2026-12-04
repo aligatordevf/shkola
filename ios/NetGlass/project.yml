@@ -1,0 +1,54 @@
+name: ШКО-ЛА
+options:
+  bundleIdPrefix: com.oevrik.school
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  ШКО-ЛА:
+    type: application
+    platform: iOS
+    sources:
+      - path: NetGlass
+    entitlements:
+      path: NetGlass/App/NetGlass.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.usernotifications.filtering: true
+    info:
+      path: NetGlass/Info.plist
+      properties:
+        CFBundleDisplayName: ШКО-ЛА
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - remote-notification
+          - fetch
+          - processing
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.oevrik.school.app.diary.refresh
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oevrik.school.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: NetGlassNotificationService
+
+  NetGlassNotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NetGlassNotificationService
+    info:
+      path: NetGlassNotificationService/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oevrik.school.app.notification-service

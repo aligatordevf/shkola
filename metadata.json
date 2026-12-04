@@ -1,0 +1,6 @@
+{
+  "name": "ШКО-ЛА — NetSchool iOS (com.oevrik.school.app)",
+  "description": "Электронный дневник ШКО-ЛА для гимназии №79 (sgo.cit73.ru) на SwiftUI с Liquid Glass, входом через Госуслуги (ЕСИА) и APNs Push.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
